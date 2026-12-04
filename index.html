@@ -87,9 +87,21 @@
             min-height: 100vh;
             min-height: 100dvh;
         }
+        .bg-portada-grid-dark {
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .bg-portada-grid-light {
+            background-image:
+                linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
         @media (max-width: 639px) and (min-height: 740px) {
             .portada-star-btn {
-                min-height: 58px !important;
+                min-height: 52px !important;
             }
             .portada-cat-card {
                 min-height: 56px !important;
@@ -114,9 +126,9 @@
                 padding-bottom: 0.5rem !important;
             }
             .portada-star-btn {
-                min-height: 46px !important;
-                padding-top: 0.35rem !important;
-                padding-bottom: 0.35rem !important;
+                min-height: 42px !important;
+                padding-top: 0.3rem !important;
+                padding-bottom: 0.3rem !important;
             }
             .portada-cat-card {
                 min-height: 44px !important;
@@ -131,10 +143,14 @@
     <!-- ============================================================== -->
     <!-- PANTALLA 1: PORTADA PRINCIPAL (PROPUESTA 2 + TEMAS + VIVO)     -->
     <!-- ============================================================== -->
-    <div id="pantalla-portada" class="relative portada-viewport-fit overflow-x-hidden overflow-y-auto w-full flex flex-col justify-between bg-[radial-gradient(circle_at_top,#1b2a4a_0%,#070d1a_100%)] text-white selection:bg-sky-500 transition-colors duration-300">
+    <div id="pantalla-portada" class="relative portada-viewport-fit overflow-x-hidden overflow-y-auto w-full flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,#172a4f_0%,#091224_52%,#050914_100%)] text-white selection:bg-sky-500 transition-colors duration-300">
+        <!-- Capas decorativas modernas de fondo -->
+        <div id="portadaGridBg" aria-hidden="true" class="pointer-events-none absolute inset-0 bg-portada-grid-dark opacity-90"></div>
+        <div id="portadaGlowTop" aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-500/12 blur-3xl"></div>
+        <div id="portadaGlowBot" aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
         
         <!-- Zona Superior: Navbar + Hero -->
-        <div id="heroBandPortada" class="w-full transition-colors duration-300 shrink-0">
+        <div id="heroBandPortada" class="relative z-10 w-full transition-colors duration-300 shrink-0">
             <!-- Barra Superior de Navegación (2 filas ordenadas en celular sin recortes horizontales) -->
             <nav id="navPortada" class="w-full z-20 border-b border-white/10 bg-slate-950/55 backdrop-blur-md text-white transition-colors">
                 <div class="max-w-5xl mx-auto px-2 sm:px-5 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1.5 sm:gap-2">
@@ -175,6 +191,7 @@
             <header class="portada-hero-wrap max-w-4xl w-full mx-auto px-3 sm:px-4 pt-2 pb-1.5 sm:pt-6 sm:pb-3 flex flex-col items-center justify-center text-center overflow-hidden">
                 <div class="flex flex-row items-center justify-center w-full max-w-full sm:-translate-x-2 flex-nowrap">
                     <div onclick="handleMapachitoClick()" title="¡Toca a Mapachito!" style="position: relative; display: inline-block;" class="relative inline-block mr-[-2px] sm:mr-[-3px] md:mr-[-4px] z-10 drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)] cursor-pointer hover:scale-105 transition shrink-0">
+                        <span aria-hidden="true" class="pointer-events-none absolute inset-2 rounded-full bg-sky-400/20 blur-xl -z-10"></span>
                         <img id="imgMapachitoHero" 
                              src="./mapache_apoyado_en_la_pared.png?v=peru3d3" 
                              onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/losJotitas/index/main/mapache_apoyado_en_la_pared.png?v=peru3d3';" 
@@ -211,7 +228,7 @@
 
         <!-- Cuerpo Principal: Tarjeta Amplia Propuesta 2 + Contadores en Vivo -->
         <main id="mainPortadaWrapper" class="max-w-4xl w-full mx-auto px-3 sm:px-5 pb-1.5 sm:pb-5 py-1 sm:py-3 flex-1 flex flex-col justify-center z-10">
-            <div id="cardPrincipalPortada" class="portada-main-card w-full rounded-3xl p-3 sm:p-6 space-y-2.5 sm:space-y-4 bg-slate-900/75 border border-sky-400/30 shadow-2xl backdrop-blur-xl transition-colors duration-300">
+            <div id="cardPrincipalPortada" class="portada-main-card w-full rounded-3xl p-2.5 sm:p-6 space-y-2.5 sm:space-y-4 bg-slate-900/65 border border-white/15 ring-1 ring-sky-400/20 shadow-[0_24px_60px_-15px_rgba(2,132,199,0.28)] backdrop-blur-2xl transition-colors duration-300">
                 
                 <!-- Barra de Búsqueda Inteligente -->
                 <div class="relative w-full">
@@ -221,72 +238,72 @@
                         oninput="onBuscarPortadaInput(this.value)"
                         onkeydown="onBuscarPortadaKeydown(event)"
                         placeholder="🔍 Nombre, número o apellido (Ej: Cáceres, Elim, 5090, 133)..."
-                        class="portada-search-input w-full px-3.5 sm:px-4 py-2.5 sm:py-3.5 rounded-2xl bg-white border-2 border-sky-400 focus:border-sky-600 ring-2 ring-sky-500/15 focus:ring-sky-500/30 text-slate-900 placeholder-slate-400 font-bold text-xs sm:text-sm outline-none shadow-lg transition"
+                        class="portada-search-input w-full px-3.5 sm:px-4 py-2.5 sm:py-3.5 rounded-2xl bg-white border-2 border-sky-400/90 focus:border-sky-600 ring-2 ring-sky-500/15 focus:ring-sky-500/30 text-slate-900 placeholder-slate-400 font-bold text-xs sm:text-sm outline-none shadow-lg transition"
                         autocomplete="off"
                     />
                     <div id="listaSugerenciasPortada" class="hidden absolute top-full left-0 right-0 mt-1 bg-white text-slate-900 rounded-b-2xl shadow-2xl max-h-60 overflow-y-auto z-50 divide-y divide-slate-100 text-xs border border-slate-200"></div>
                 </div>
 
-                <!-- 2 Acciones Estrella Lado a Lado con icono encapsulado y relieve táctil -->
+                <!-- 2 Acciones Estrella Lado a Lado (Ligeramente más esbeltas para dar protagonismo equilibrado al resto) -->
                 <div class="grid grid-cols-2 gap-2 sm:gap-3">
-                    <button onclick="mostrarDialogoMapachito('buscando', 'Localizando tu señal GPS para encontrar los colegios más cercanos a ti...', buscarColegiosMasCercanosGPS)" class="portada-star-btn min-h-[52px] sm:min-h-[60px] w-full py-2 px-2.5 sm:px-3.5 rounded-2xl bg-gradient-to-br from-[#0284c7] via-[#0369a1] to-[#1d4ed8] hover:brightness-110 border border-sky-300/45 text-white font-black text-[11px] min-[390px]:text-xs sm:text-[13px] leading-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_20px_-6px_rgba(2,132,199,0.5)] transition flex items-center justify-start sm:justify-center gap-2 cursor-pointer text-left sm:text-center active:scale-[0.99]">
-                        <span class="w-8 h-8 rounded-xl bg-white/18 border border-white/25 flex items-center justify-center text-base sm:text-lg shrink-0 shadow-inner">📍</span>
+                    <button onclick="mostrarDialogoMapachito('buscando', 'Localizando tu señal GPS para encontrar los colegios más cercanos a ti...', buscarColegiosMasCercanosGPS)" class="portada-star-btn min-h-[46px] sm:min-h-[56px] w-full py-1.5 sm:py-2 px-2 sm:px-3.5 rounded-2xl bg-gradient-to-br from-[#0284c7] via-[#0369a1] to-[#1d4ed8] hover:brightness-110 border border-sky-300/45 text-white font-black text-[10.5px] min-[380px]:text-[11px] sm:text-[13px] leading-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_20px_-6px_rgba(2,132,199,0.5)] transition flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 cursor-pointer text-left sm:text-center active:scale-[0.99]">
+                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white/18 border border-white/25 flex items-center justify-center text-sm sm:text-lg shrink-0 shadow-inner">📍</span>
                         <span class="leading-tight min-w-0">Colegios más Cercanos (GPS)</span>
                         <span class="text-[10px] bg-sky-950/45 text-sky-100 border border-sky-200/30 px-2 py-0.5 rounded-full font-bold whitespace-nowrap shrink-0 hidden md:inline">5-8</span>
                     </button>
 
-                    <button onclick="mostrarDialogoMapachito('sorprendido', 'Consultando el semáforo de vacantes en tiempo real para todos los niveles.', function() { abrirPantallaVacantes(); })" class="portada-star-btn min-h-[52px] sm:min-h-[60px] w-full py-2 px-2.5 sm:px-3.5 rounded-2xl bg-gradient-to-br from-[#059669] via-[#047857] to-[#0f766e] hover:brightness-110 border border-emerald-300/45 text-white font-black text-[11px] min-[390px]:text-xs sm:text-[13px] leading-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_20px_-6px_rgba(5,150,105,0.5)] transition flex items-center justify-start sm:justify-center gap-2 cursor-pointer text-left sm:text-center active:scale-[0.99]">
-                        <span class="w-8 h-8 rounded-xl bg-white/18 border border-white/25 flex items-center justify-center text-base sm:text-lg shrink-0 shadow-inner">🚦</span>
+                    <button onclick="mostrarDialogoMapachito('sorprendido', 'Consultando el semáforo de vacantes en tiempo real para todos los niveles.', function() { abrirPantallaVacantes(); })" class="portada-star-btn min-h-[46px] sm:min-h-[56px] w-full py-1.5 sm:py-2 px-2 sm:px-3.5 rounded-2xl bg-gradient-to-br from-[#059669] via-[#047857] to-[#0f766e] hover:brightness-110 border border-emerald-300/45 text-white font-black text-[10.5px] min-[380px]:text-[11px] sm:text-[13px] leading-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_20px_-6px_rgba(5,150,105,0.5)] transition flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 cursor-pointer text-left sm:text-center active:scale-[0.99]">
+                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white/18 border border-white/25 flex items-center justify-center text-sm sm:text-lg shrink-0 shadow-inner">🚦</span>
                         <span class="leading-tight min-w-0">Buscar Vacantes Disponibles</span>
                     </button>
                 </div>
 
-                <!-- 4 Tarjetas Horizontales Estilizadas (en celular filas esbeltas con ícono enmarcado, contador y flecha; en PC 2x2) -->
+                <!-- 4 Tarjetas Horizontales Estilizadas en Orden: 1. Redes, 2. Todos, 3. Estatales, 4. Particulares (Sin puntos suspensivos) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 pt-0.5">
-                    <button id="cardCatTodos" onclick="mostrarDialogoMapachito('feliz', '¡Cargando el mapa interactivo con todas las instituciones educativas!', verTodosEnMapa)" class="portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-[#dbeafe] hover:bg-[#bfdbfe] border border-[#93c5fd] text-[#1e3a8a] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_14px_-4px_rgba(30,58,138,0.25)] text-left flex items-center justify-between gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99]">
-                        <span class="w-9 h-9 rounded-xl bg-[#1e3a8a]/10 border border-[#1e3a8a]/15 flex items-center justify-center text-lg sm:text-xl shrink-0 group-hover:scale-110 transition shadow-inner">🗺️</span>
+                    <button id="cardCatRedes" onclick="mostrarDialogoMapachito('olfateando', 'Elige una de las 9 Redes Educativas de UGEL Ventanilla para explorar sus colegios.', abrirModalRedes)" class="portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-gradient-to-r from-[#eef2ff] to-[#dde4ff] hover:from-[#e0e7ff] hover:to-[#c7d2fe] border border-[#a5b4fc] text-[#312e81] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_14px_-4px_rgba(49,46,129,0.25)] text-left flex items-center justify-between gap-2 sm:gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99]">
+                        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#312e81]/10 border border-[#312e81]/15 flex items-center justify-center text-base sm:text-xl shrink-0 group-hover:scale-110 transition shadow-inner">🏫</span>
                         <div class="flex-1 min-w-0 leading-tight">
-                            <div class="cat-title font-black text-xs sm:text-[13px] leading-snug text-[#1e3a8a] truncate">Ver todos los Colegios</div>
-                            <div class="cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 text-[#1e40af]/80 truncate">Mapa interactivo completo</div>
+                            <div class="cat-title font-black text-[11.5px] min-[380px]:text-xs sm:text-[13px] leading-snug text-[#312e81]">Colegios por Redes</div>
+                            <div class="cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 text-[#3730a3]/85">Explora por red educativa</div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <span id="cntTodosPortada" class="text-[10px] font-black px-2.5 py-0.5 rounded-full whitespace-nowrap bg-[#1e3a8a]/12 text-[#1e3a8a] border border-[#1e3a8a]/25">147 en mapa</span>
+                        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                            <span id="cntRedesPortada" class="text-[9.5px] sm:text-[10px] font-black px-2 sm:px-2.5 py-0.5 rounded-full whitespace-nowrap bg-[#312e81]/12 text-[#312e81] border border-[#312e81]/25">9 redes</span>
                             <span class="text-sm font-black opacity-50 group-hover:translate-x-0.5 group-hover:opacity-90 transition">›</span>
                         </div>
                     </button>
 
-                    <button id="cardCatRedes" onclick="mostrarDialogoMapachito('olfateando', 'Elige una de las 9 Redes Educativas de UGEL Ventanilla para explorar sus colegios.', abrirModalRedes)" class="portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-[#e0e7ff] hover:bg-[#c7d2fe] border border-[#a5b4fc] text-[#312e81] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_14px_-4px_rgba(49,46,129,0.25)] text-left flex items-center justify-between gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99]">
-                        <span class="w-9 h-9 rounded-xl bg-[#312e81]/10 border border-[#312e81]/15 flex items-center justify-center text-lg sm:text-xl shrink-0 group-hover:scale-110 transition shadow-inner">🏫</span>
+                    <button id="cardCatTodos" onclick="mostrarDialogoMapachito('feliz', '¡Cargando el mapa interactivo con todas las instituciones educativas!', verTodosEnMapa)" class="portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-gradient-to-r from-[#eff6ff] to-[#d5e8ff] hover:from-[#dbeafe] hover:to-[#bfdbfe] border border-[#93c5fd] text-[#1e3a8a] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_14px_-4px_rgba(30,58,138,0.25)] text-left flex items-center justify-between gap-2 sm:gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99]">
+                        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1e3a8a]/10 border border-[#1e3a8a]/15 flex items-center justify-center text-base sm:text-xl shrink-0 group-hover:scale-110 transition shadow-inner">🗺️</span>
                         <div class="flex-1 min-w-0 leading-tight">
-                            <div class="cat-title font-black text-xs sm:text-[13px] leading-snug text-[#312e81] truncate">Colegios por Redes</div>
-                            <div class="cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 text-[#3730a3]/80 truncate">Explora por red educativa</div>
+                            <div class="cat-title font-black text-[11.5px] min-[380px]:text-xs sm:text-[13px] leading-snug text-[#1e3a8a]">Ver todos los Colegios</div>
+                            <div class="cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 text-[#1e40af]/85">Mapa interactivo completo</div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <span id="cntRedesPortada" class="text-[10px] font-black px-2.5 py-0.5 rounded-full whitespace-nowrap bg-[#312e81]/12 text-[#312e81] border border-[#312e81]/25">9 redes</span>
+                        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                            <span id="cntTodosPortada" class="text-[9.5px] sm:text-[10px] font-black px-2 sm:px-2.5 py-0.5 rounded-full whitespace-nowrap bg-[#1e3a8a]/12 text-[#1e3a8a] border border-[#1e3a8a]/25">147 en mapa</span>
                             <span class="text-sm font-black opacity-50 group-hover:translate-x-0.5 group-hover:opacity-90 transition">›</span>
                         </div>
                     </button>
 
-                    <button id="cardCatEstatales" onclick="mostrarDialogoMapachito('saludando', 'Mostrando todos los colegios estatales públicos en el mapa.', verEstatalesEnMapa)" class="portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-[#d1fae5] hover:bg-[#a7f3d0] border border-[#6ee7b7] text-[#064e3b] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_14px_-4px_rgba(6,78,59,0.25)] text-left flex items-center justify-between gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99]">
-                        <span class="w-9 h-9 rounded-xl bg-[#064e3b]/10 border border-[#064e3b]/15 flex items-center justify-center text-lg sm:text-xl shrink-0 group-hover:scale-110 transition shadow-inner">🏛️</span>
+                    <button id="cardCatEstatales" onclick="mostrarDialogoMapachito('saludando', 'Mostrando todos los colegios estatales públicos en el mapa.', verEstatalesEnMapa)" class="portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-gradient-to-r from-[#ecfdf5] to-[#cdfae3] hover:from-[#d1fae5] hover:to-[#a7f3d0] border border-[#6ee7b7] text-[#064e3b] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_14px_-4px_rgba(6,78,59,0.25)] text-left flex items-center justify-between gap-2 sm:gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99]">
+                        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#064e3b]/10 border border-[#064e3b]/15 flex items-center justify-center text-base sm:text-xl shrink-0 group-hover:scale-110 transition shadow-inner">🏛️</span>
                         <div class="flex-1 min-w-0 leading-tight">
-                            <div class="cat-title font-black text-xs sm:text-[13px] leading-snug text-[#064e3b] truncate">Colegios Estatales</div>
-                            <div class="cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 text-[#065f46]/80 truncate">Instituciones públicas</div>
+                            <div class="cat-title font-black text-[11.5px] min-[380px]:text-xs sm:text-[13px] leading-snug text-[#064e3b]">Colegios Estatales</div>
+                            <div class="cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 text-[#065f46]/85">Instituciones públicas</div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <span id="cntEstatalesPortada" class="text-[10px] font-black px-2.5 py-0.5 rounded-full whitespace-nowrap bg-[#064e3b]/12 text-[#064e3b] border border-[#064e3b]/25">Públicos</span>
+                        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                            <span id="cntEstatalesPortada" class="text-[9.5px] sm:text-[10px] font-black px-2 sm:px-2.5 py-0.5 rounded-full whitespace-nowrap bg-[#064e3b]/12 text-[#064e3b] border border-[#064e3b]/25">Públicos</span>
                             <span class="text-sm font-black opacity-50 group-hover:translate-x-0.5 group-hover:opacity-90 transition">›</span>
                         </div>
                     </button>
 
-                    <button id="cardCatParticulares" onclick="mostrarDialogoMapachito('guiñando', 'Explorando colegios particulares autorizados con membresía digital activa.', verParticularesEnMapa)" class="portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-[#fef3c7] hover:bg-[#fde68a] border border-[#fcd34d] text-[#78350f] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_6px_14px_-4px_rgba(120,53,15,0.22)] text-left flex items-center justify-between gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99]">
-                        <span class="w-9 h-9 rounded-xl bg-[#78350f]/10 border border-[#78350f]/15 flex items-center justify-center text-lg sm:text-xl shrink-0 group-hover:scale-110 transition shadow-inner">⭐</span>
+                    <button id="cardCatParticulares" onclick="mostrarDialogoMapachito('guiñando', 'Explorando colegios particulares autorizados con membresía digital activa.', verParticularesEnMapa)" class="portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-gradient-to-r from-[#fffbeb] to-[#fdebb3] hover:from-[#fef3c7] hover:to-[#fde68a] border border-[#fcd34d] text-[#78350f] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_14px_-4px_rgba(120,53,15,0.22)] text-left flex items-center justify-between gap-2 sm:gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99]">
+                        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#78350f]/10 border border-[#78350f]/15 flex items-center justify-center text-base sm:text-xl shrink-0 group-hover:scale-110 transition shadow-inner">⭐</span>
                         <div class="flex-1 min-w-0 leading-tight">
-                            <div class="cat-title font-black text-xs sm:text-[13px] leading-snug text-[#78350f] truncate">Colegios Particulares</div>
-                            <div class="cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 text-[#92400e]/85 truncate">Privados y convenios</div>
+                            <div class="cat-title font-black text-[11.5px] min-[380px]:text-xs sm:text-[13px] leading-snug text-[#78350f]">Colegios Particulares</div>
+                            <div class="cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 text-[#92400e]/85">Privados y convenios</div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <span id="cntParticularesPortada" class="text-[10px] font-black px-2.5 py-0.5 rounded-full whitespace-nowrap bg-[#78350f]/12 text-[#78350f] border border-[#78350f]/25">Privados</span>
+                        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                            <span id="cntParticularesPortada" class="text-[9.5px] sm:text-[10px] font-black px-2 sm:px-2.5 py-0.5 rounded-full whitespace-nowrap bg-[#78350f]/12 text-[#78350f] border border-[#78350f]/25">Privados</span>
                             <span class="text-sm font-black opacity-50 group-hover:translate-x-0.5 group-hover:opacity-90 transition">›</span>
                         </div>
                     </button>
@@ -294,7 +311,7 @@
             </div>
         </main>
 
-        <footer class="w-full py-2 sm:py-2.5 px-2.5 sm:px-3 text-center shrink-0 space-y-1.5">
+        <footer class="relative z-10 w-full py-2 sm:py-2.5 px-2.5 sm:px-3 text-center shrink-0 space-y-1.5">
             <div id="footerPortada" onclick="handleFooterClick()" title="MAPPACHE / LOS JOTITAS" class="text-[10.5px] sm:text-[11px] text-slate-400 hover:text-slate-200 font-bold cursor-pointer select-none transition">
                 Plataforma Tecnológica MAPPACHE / LOS JOTITAS 🦝
             </div>
@@ -864,43 +881,43 @@
                 <button onclick="cerrarModalRedes()" class="text-slate-400 hover:text-white font-bold text-lg cursor-pointer">✕</button>
             </div>
             
-            <!-- Lista Rectangular de 9 Redes en una sola línea con colores vivos oficiales -->
+            <!-- Lista Rectangular de 9 Redes con total de colegios en paréntesis -->
             <div class="flex flex-col gap-2 max-h-[75vh] overflow-y-auto pr-1">
-                <button onclick="filtrarPorRedNumero(1)" style="background-color: #b91c1c;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between cursor-pointer">
-                    <span>RED N.° 01 PACHACÚTEC OESTE</span>
-                    <span class="text-xs font-black">➔</span>
+                <button onclick="filtrarPorRedNumero(1)" style="background-color: #b91c1c;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between gap-2 cursor-pointer">
+                    <span>RED N.° 01 PACHACÚTEC OESTE <span id="redCnt1" class="font-black opacity-95"></span></span>
+                    <span class="text-xs font-black shrink-0">➔</span>
                 </button>
-                <button onclick="filtrarPorRedNumero(2)" style="background-color: #c2410c;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between cursor-pointer">
-                    <span>RED N.° 02 PACHACÚTEC SUR</span>
-                    <span class="text-xs font-black">➔</span>
+                <button onclick="filtrarPorRedNumero(2)" style="background-color: #c2410c;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between gap-2 cursor-pointer">
+                    <span>RED N.° 02 PACHACÚTEC SUR <span id="redCnt2" class="font-black opacity-95"></span></span>
+                    <span class="text-xs font-black shrink-0">➔</span>
                 </button>
-                <button onclick="filtrarPorRedNumero(3)" style="background-color: #b45309;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between cursor-pointer">
-                    <span>RED N.° 03 PACHACÚTEC NORTE</span>
-                    <span class="text-xs font-black">➔</span>
+                <button onclick="filtrarPorRedNumero(3)" style="background-color: #b45309;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between gap-2 cursor-pointer">
+                    <span>RED N.° 03 PACHACÚTEC NORTE <span id="redCnt3" class="font-black opacity-95"></span></span>
+                    <span class="text-xs font-black shrink-0">➔</span>
                 </button>
-                <button onclick="filtrarPorRedNumero(4)" style="background-color: #15803d;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between cursor-pointer">
-                    <span>RED N.° 04 PACHACÚTEC ESTE</span>
-                    <span class="text-xs font-black">➔</span>
+                <button onclick="filtrarPorRedNumero(4)" style="background-color: #15803d;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between gap-2 cursor-pointer">
+                    <span>RED N.° 04 PACHACÚTEC ESTE <span id="redCnt4" class="font-black opacity-95"></span></span>
+                    <span class="text-xs font-black shrink-0">➔</span>
                 </button>
-                <button onclick="filtrarPorRedNumero(5)" style="background-color: #0f766e;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between cursor-pointer">
-                    <span>RED N.° 05 VILLA LOS REYES</span>
-                    <span class="text-xs font-black">➔</span>
+                <button onclick="filtrarPorRedNumero(5)" style="background-color: #0f766e;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between gap-2 cursor-pointer">
+                    <span>RED N.° 05 VILLA LOS REYES <span id="redCnt5" class="font-black opacity-95"></span></span>
+                    <span class="text-xs font-black shrink-0">➔</span>
                 </button>
-                <button onclick="filtrarPorRedNumero(6)" style="background-color: #1d4ed8;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between cursor-pointer">
-                    <span>RED N.° 06 MI PERÚ</span>
-                    <span class="text-xs font-black">➔</span>
+                <button onclick="filtrarPorRedNumero(6)" style="background-color: #1d4ed8;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between gap-2 cursor-pointer">
+                    <span>RED N.° 06 MI PERÚ <span id="redCnt6" class="font-black opacity-95"></span></span>
+                    <span class="text-xs font-black shrink-0">➔</span>
                 </button>
-                <button onclick="filtrarPorRedNumero(7)" style="background-color: #4338ca;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between cursor-pointer">
-                    <span>RED N.° 07 SATÉLITE</span>
-                    <span class="text-xs font-black">➔</span>
+                <button onclick="filtrarPorRedNumero(7)" style="background-color: #4338ca;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between gap-2 cursor-pointer">
+                    <span>RED N.° 07 SATÉLITE <span id="redCnt7" class="font-black opacity-95"></span></span>
+                    <span class="text-xs font-black shrink-0">➔</span>
                 </button>
-                <button onclick="filtrarPorRedNumero(8)" style="background-color: #6b21a8;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between cursor-pointer">
-                    <span>RED N.° 08 ANTONIA MORENO DE CÁCERES</span>
-                    <span class="text-xs font-black">➔</span>
+                <button onclick="filtrarPorRedNumero(8)" style="background-color: #6b21a8;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between gap-2 cursor-pointer">
+                    <span>RED N.° 08 ANTONIA MORENO DE CÁCERES <span id="redCnt8" class="font-black opacity-95"></span></span>
+                    <span class="text-xs font-black shrink-0">➔</span>
                 </button>
-                <button onclick="filtrarPorRedNumero(9)" style="background-color: #be185d;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between cursor-pointer">
-                    <span>RED N.° 09 ANGAMOS</span>
-                    <span class="text-xs font-black">➔</span>
+                <button onclick="filtrarPorRedNumero(9)" style="background-color: #be185d;" class="w-full py-3.5 px-4 rounded-xl text-white font-black text-xs text-left shadow-md transition hover:scale-[1.01] hover:brightness-110 flex items-center justify-between gap-2 cursor-pointer">
+                    <span>RED N.° 09 ANGAMOS <span id="redCnt9" class="font-black opacity-95"></span></span>
+                    <span class="text-xs font-black shrink-0">➔</span>
                 </button>
             </div>
         </div>
@@ -1063,8 +1080,8 @@
     </div>
 
     <!-- MODAL MAPACHITO DORMIDO TRAS 40 SEGUNDOS DE INACTIVIDAD -->
-    <div id="modalMapachitoDormidoStandalone" onclick="despertarMapachitoStandalone()" class="hidden fixed inset-0 z-[115] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 select-none cursor-pointer">
-        <div onclick="event.stopPropagation(); despertarMapachitoStandalone()" class="relative max-w-xs w-full rounded-3xl p-5 text-center shadow-2xl border-2 border-sky-400 bg-slate-900 text-white space-y-3">
+    <div id="modalMapachitoDormidoStandalone" onclick="despertarMapachitoStandalone(event)" class="hidden fixed inset-0 z-[115] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 select-none cursor-pointer">
+        <div onclick="despertarMapachitoStandalone(event)" class="relative max-w-xs w-full rounded-3xl p-5 text-center shadow-2xl border-2 border-sky-400 bg-slate-900 text-white space-y-3">
             <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
                 <span>😴</span> Modo descanso · 40s sin actividad
             </div>
@@ -1074,9 +1091,9 @@
             </div>
             <h3 class="text-base font-black leading-tight">¡Mapachito se quedó dormidito!</h3>
             <p class="text-xs font-medium leading-relaxed text-slate-300">
-                Llevas 40 segundos sin usar la app. Toca aquí o mueve la pantalla para despertarme y seguir buscando colegios.
+                Llevas 40 segundos sin usar la app. Toca en cualquier parte de la pantalla para despertarme y seguir buscando colegios.
             </p>
-            <button type="button" onclick="despertarMapachitoStandalone()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-white font-black text-xs shadow-lg cursor-pointer transition">
+            <button type="button" onclick="despertarMapachitoStandalone(event)" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-white font-black text-xs shadow-lg cursor-pointer transition">
                 ☀️ ¡Despertar a Mapachito!
             </button>
         </div>
@@ -5082,6 +5099,17 @@
 
         // REDES EDUCATIVAS
         function abrirModalRedes() {
+            var conteos = {1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+            for (var i = 0; i < COLEGIOS.length; i++) {
+                var rNum = obtenerNumeroRedColegio(COLEGIOS[i]);
+                if (rNum && rNum >= 1 && rNum <= 9) {
+                    conteos[rNum] = (conteos[rNum] || 0) + 1;
+                }
+            }
+            for (var r = 1; r <= 9; r++) {
+                var elCnt = document.getElementById('redCnt' + r);
+                if (elCnt) elCnt.textContent = '(' + (conteos[r] || 0) + ')';
+            }
             document.getElementById('modalRedes').classList.remove('hidden');
         }
 
@@ -5261,10 +5289,17 @@
 
             if (portada) {
                 portada.className = 'relative portada-viewport-fit overflow-x-hidden overflow-y-auto w-full flex flex-col justify-between selection:bg-sky-500 transition-colors duration-300 ' +
-                    (esClaro ? 'bg-slate-50 text-slate-900' : esMixto ? 'bg-slate-100 text-slate-900' : 'bg-[radial-gradient(circle_at_top,#1b2a4a_0%,#070d1a_100%)] text-white');
+                    (esClaro ? 'bg-gradient-to-b from-slate-50 via-sky-50/40 to-slate-100 text-slate-900' : esMixto ? 'bg-gradient-to-b from-slate-100 via-sky-50/30 to-slate-100 text-slate-900' : 'bg-[radial-gradient(ellipse_at_top,#172a4f_0%,#091224_52%,#050914_100%)] text-white');
             }
+            var gridBg = document.getElementById('portadaGridBg');
+            var glowTop = document.getElementById('portadaGlowTop');
+            var glowBot = document.getElementById('portadaGlowBot');
+            if (gridBg) gridBg.className = 'pointer-events-none absolute inset-0 ' + (esCuerpoClaro ? 'bg-portada-grid-light opacity-70' : 'bg-portada-grid-dark opacity-90');
+            if (glowTop) glowTop.className = 'pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-500/12 blur-3xl' + (esCuerpoClaro ? ' hidden' : '');
+            if (glowBot) glowBot.className = 'pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl' + (esCuerpoClaro ? ' hidden' : '');
+
             if (heroBand) {
-                heroBand.className = 'w-full transition-colors duration-300 shrink-0 ' +
+                heroBand.className = 'relative z-10 w-full transition-colors duration-300 shrink-0 ' +
                     (esMixto ? 'bg-gradient-to-br from-[#0b1324] via-[#13223d] to-[#0c4a6e] text-white pb-6 sm:pb-12' : '');
             }
             if (nav) {
@@ -5290,11 +5325,11 @@
                     (esMixto ? '-mt-4 sm:-mt-8 z-10' : 'py-1 sm:py-3 z-10');
             }
             if (card) {
-                card.className = 'portada-main-card w-full rounded-3xl p-3 sm:p-6 space-y-2.5 sm:space-y-4 transition-colors duration-300 ' +
-                    (esCuerpoClaro ? 'bg-white border-2 border-slate-200/90 shadow-xl' : 'bg-slate-900/75 border border-sky-400/30 shadow-2xl backdrop-blur-xl');
+                card.className = 'portada-main-card w-full rounded-3xl p-2.5 sm:p-6 space-y-2.5 sm:space-y-4 transition-colors duration-300 ' +
+                    (esCuerpoClaro ? 'bg-white/95 border border-slate-200/90 ring-1 ring-sky-500/10 shadow-[0_20px_45px_-15px_rgba(15,23,42,0.12)] backdrop-blur-xl' : 'bg-slate-900/65 border border-white/15 ring-1 ring-sky-400/20 shadow-[0_24px_60px_-15px_rgba(2,132,199,0.28)] backdrop-blur-2xl');
             }
             if (input) {
-                input.className = 'portada-search-input w-full px-3.5 sm:px-4 py-2.5 sm:py-3.5 rounded-2xl bg-white border-2 border-sky-400 focus:border-sky-600 ring-2 ring-sky-500/15 focus:ring-sky-500/30 text-slate-900 placeholder-slate-400 font-bold text-xs sm:text-sm outline-none shadow-lg transition';
+                input.className = 'portada-search-input w-full px-3.5 sm:px-4 py-2.5 sm:py-3.5 rounded-2xl bg-white border-2 border-sky-400/90 focus:border-sky-600 ring-2 ring-sky-500/15 focus:ring-sky-500/30 text-slate-900 placeholder-slate-400 font-bold text-xs sm:text-sm outline-none shadow-lg transition';
             }
             if (footer) {
                 footer.className = 'text-[10.5px] sm:text-[11px] font-bold cursor-pointer select-none transition ' +
@@ -5326,51 +5361,51 @@
             if (bMix) bMix.className = 'px-1.5 min-[380px]:px-2 sm:px-2.5 py-1 rounded-lg text-[10px] min-[375px]:text-[11px] font-extrabold transition flex items-center gap-1 cursor-pointer ' + (tema === 'mixto' ? 'bg-amber-400 text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/10');
 
             var estilosCat = {
-                cardCatTodos: {
-                    btn: 'bg-[#dbeafe] hover:bg-[#bfdbfe] border border-[#93c5fd] text-[#1e3a8a] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_14px_-4px_rgba(30,58,138,0.25)]',
-                    tit: 'text-[#1e3a8a]',
-                    sub: 'text-[#1e40af]/80',
-                    pill: 'bg-[#1e3a8a]/12 text-[#1e3a8a] border border-[#1e3a8a]/25'
-                },
                 cardCatRedes: {
-                    btn: 'bg-[#e0e7ff] hover:bg-[#c7d2fe] border border-[#a5b4fc] text-[#312e81] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_14px_-4px_rgba(49,46,129,0.25)]',
+                    btn: 'bg-gradient-to-r from-[#eef2ff] to-[#dde4ff] hover:from-[#e0e7ff] hover:to-[#c7d2fe] border border-[#a5b4fc] text-[#312e81] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_14px_-4px_rgba(49,46,129,0.25)]',
                     tit: 'text-[#312e81]',
-                    sub: 'text-[#3730a3]/80',
+                    sub: 'text-[#3730a3]/85',
                     pill: 'bg-[#312e81]/12 text-[#312e81] border border-[#312e81]/25'
                 },
+                cardCatTodos: {
+                    btn: 'bg-gradient-to-r from-[#eff6ff] to-[#d5e8ff] hover:from-[#dbeafe] hover:to-[#bfdbfe] border border-[#93c5fd] text-[#1e3a8a] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_14px_-4px_rgba(30,58,138,0.25)]',
+                    tit: 'text-[#1e3a8a]',
+                    sub: 'text-[#1e40af]/85',
+                    pill: 'bg-[#1e3a8a]/12 text-[#1e3a8a] border border-[#1e3a8a]/25'
+                },
                 cardCatEstatales: {
-                    btn: 'bg-[#d1fae5] hover:bg-[#a7f3d0] border border-[#6ee7b7] text-[#064e3b] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_14px_-4px_rgba(6,78,59,0.25)]',
+                    btn: 'bg-gradient-to-r from-[#ecfdf5] to-[#cdfae3] hover:from-[#d1fae5] hover:to-[#a7f3d0] border border-[#6ee7b7] text-[#064e3b] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_14px_-4px_rgba(6,78,59,0.25)]',
                     tit: 'text-[#064e3b]',
-                    sub: 'text-[#065f46]/80',
+                    sub: 'text-[#065f46]/85',
                     pill: 'bg-[#064e3b]/12 text-[#064e3b] border border-[#064e3b]/25'
                 },
                 cardCatParticulares: {
-                    btn: 'bg-[#fef3c7] hover:bg-[#fde68a] border border-[#fcd34d] text-[#78350f] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_6px_14px_-4px_rgba(120,53,15,0.22)]',
+                    btn: 'bg-gradient-to-r from-[#fffbeb] to-[#fdebb3] hover:from-[#fef3c7] hover:to-[#fde68a] border border-[#fcd34d] text-[#78350f] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_14px_-4px_rgba(120,53,15,0.22)]',
                     tit: 'text-[#78350f]',
                     sub: 'text-[#92400e]/85',
                     pill: 'bg-[#78350f]/12 text-[#78350f] border border-[#78350f]/25'
                 }
             };
-            var catIds = ['cardCatTodos', 'cardCatRedes', 'cardCatEstatales', 'cardCatParticulares'];
+            var catIds = ['cardCatRedes', 'cardCatTodos', 'cardCatEstatales', 'cardCatParticulares'];
             for (var j = 0; j < catIds.length; j++) {
                 var cEl = document.getElementById(catIds[j]);
                 if (!cEl) continue;
                 var estCat = estilosCat[catIds[j]];
-                cEl.className = 'portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-left flex items-center justify-between gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99] ' + estCat.btn;
+                cEl.className = 'portada-cat-card min-h-[50px] sm:min-h-[64px] w-full px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-left flex items-center justify-between gap-2 sm:gap-2.5 transition-all duration-200 cursor-pointer group active:scale-[0.99] ' + estCat.btn;
                 var tEl = cEl.querySelector('.cat-title');
                 var sEl = cEl.querySelector('.cat-sub');
-                if (tEl) tEl.className = 'cat-title font-black text-xs sm:text-[13px] leading-snug truncate ' + estCat.tit;
-                if (sEl) sEl.className = 'cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 truncate ' + estCat.sub;
+                if (tEl) tEl.className = 'cat-title font-black text-[11.5px] min-[380px]:text-xs sm:text-[13px] leading-snug ' + estCat.tit;
+                if (sEl) sEl.className = 'cat-sub text-[10px] sm:text-[10.5px] font-semibold leading-tight mt-0.5 ' + estCat.sub;
             }
 
             var bTodos = document.getElementById('cntTodosPortada');
             var bRedes = document.getElementById('cntRedesPortada');
             var bEst = document.getElementById('cntEstatalesPortada');
             var bPart = document.getElementById('cntParticularesPortada');
-            if (bTodos) bTodos.className = 'text-[10px] font-black px-2.5 py-0.5 rounded-full whitespace-nowrap ' + estilosCat.cardCatTodos.pill;
-            if (bRedes) bRedes.className = 'text-[10px] font-black px-2.5 py-0.5 rounded-full whitespace-nowrap ' + estilosCat.cardCatRedes.pill;
-            if (bEst) bEst.className = 'text-[10px] font-black px-2.5 py-0.5 rounded-full whitespace-nowrap ' + estilosCat.cardCatEstatales.pill;
-            if (bPart) bPart.className = 'text-[10px] font-black px-2.5 py-0.5 rounded-full whitespace-nowrap ' + estilosCat.cardCatParticulares.pill;
+            if (bTodos) bTodos.className = 'text-[9.5px] sm:text-[10px] font-black px-2 sm:px-2.5 py-0.5 rounded-full whitespace-nowrap ' + estilosCat.cardCatTodos.pill;
+            if (bRedes) bRedes.className = 'text-[9.5px] sm:text-[10px] font-black px-2 sm:px-2.5 py-0.5 rounded-full whitespace-nowrap ' + estilosCat.cardCatRedes.pill;
+            if (bEst) bEst.className = 'text-[9.5px] sm:text-[10px] font-black px-2 sm:px-2.5 py-0.5 rounded-full whitespace-nowrap ' + estilosCat.cardCatEstatales.pill;
+            if (bPart) bPart.className = 'text-[9.5px] sm:text-[10px] font-black px-2 sm:px-2.5 py-0.5 rounded-full whitespace-nowrap ' + estilosCat.cardCatParticulares.pill;
 
             aplicarTemaVistasSecundariasStandalone(tema);
             if (typeof aplicarTemaPromptRatingStandalone === 'function') {
@@ -5743,8 +5778,8 @@
                 navigator.serviceWorker.addEventListener('controllerchange', function() {
                     if (swRefreshingStandalone) return;
                     try {
-                        if (sessionStorage.getItem('mappache_sw_reloaded') === 'v32') return;
-                        sessionStorage.setItem('mappache_sw_reloaded', 'v32');
+                        if (sessionStorage.getItem('mappache_sw_reloaded') === 'v33') return;
+                        sessionStorage.setItem('mappache_sw_reloaded', 'v33');
                     } catch(e) {}
                     swRefreshingStandalone = true;
                     window.location.reload();
@@ -5785,8 +5820,9 @@
             if (guia) guia.classList.remove('hidden');
         }
 
-        // MAPACHITO DORMIDO TRAS 40 SEGUNDOS CONTINUOS DE INACTIVIDAD
+        // MAPACHITO DORMIDO TRAS 40 SEGUNDOS CONTINUOS DE INACTIVIDAD (con escudo anti-clic fantasma al despertar)
         var mapachitoDormidoStandalone = false;
+        var ultimoDespertarStandaloneMs = 0;
         var timerInactividadMapachito = null;
         var MODAL_IDS_BLOQUEO_SUENO = [
             'modalFachadaColegio',
@@ -5832,8 +5868,13 @@
             if (modalSueno) modalSueno.classList.remove('hidden');
         }
 
-        function despertarMapachitoStandalone() {
+        function despertarMapachitoStandalone(ev) {
+            if (ev) {
+                if (typeof ev.preventDefault === 'function') ev.preventDefault();
+                if (typeof ev.stopPropagation === 'function') ev.stopPropagation();
+            }
             if (mapachitoDormidoStandalone) {
+                ultimoDespertarStandaloneMs = Date.now();
                 mapachitoDormidoStandalone = false;
                 var heroImg = document.getElementById('imgMapachitoHero');
                 var heroMano = document.getElementById('imgMapachitoHeroMano');
@@ -5871,19 +5912,21 @@
         }
 
         (function initDetectorInactividadMapachito() {
+            document.addEventListener('click', function(e) {
+                if (!mapachitoDormidoStandalone && (Date.now() - ultimoDespertarStandaloneMs < 420)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            }, true);
             ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel', 'pointerdown'].forEach(function(ev) {
                 window.addEventListener(ev, function() {
                     if (!mapachitoDormidoStandalone) {
                         programarSuenoMapachitoStandalone();
-                    } else if (ev === 'keydown' || ev === 'touchstart' || ev === 'scroll') {
+                    } else if (ev === 'keydown') {
                         despertarMapachitoStandalone();
                     }
                 }, { passive: true });
             });
-            window.addEventListener('click', function() {
-                if (mapachitoDormidoStandalone) despertarMapachitoStandalone();
-                else programarSuenoMapachitoStandalone();
-            }, { passive: true });
             document.addEventListener('visibilitychange', function() {
                 if (document.visibilityState === 'visible' && !mapachitoDormidoStandalone) {
                     programarSuenoMapachitoStandalone();
