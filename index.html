@@ -6241,9 +6241,14 @@
                 var g = String(COLEGIOS[i].gestion || '').toLowerCase();
                 var esPart = g.indexOf('particular') !== -1 || g.indexOf('privad') !== -1;
                 if (esPart) particulares++; else estatales++;
-                var r = String(COLEGIOS[i].red_educativa || '').trim();
-                var rl = r.toLowerCase();
-                if (r && rl !== 'red n/a' && rl.indexOf('independiente') === -1 && rl.indexOf('particular') === -1 && rl.indexOf('privad') === -1) redesSet[r] = true;
+                if (!esPart) {
+                    var numRedCol = typeof obtenerNumeroRedColegio === 'function'
+                        ? obtenerNumeroRedColegio(COLEGIOS[i])
+                        : extraerNumeroRedJs(COLEGIOS[i].red_educativa);
+                    if (numRedCol && numRedCol >= 1 && numRedCol <= 9) {
+                        redesSet[numRedCol] = true;
+                    }
+                }
             }
             var totalRedes = Object.keys(redesSet).length || 9;
 
