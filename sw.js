@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mappache-v29';
+const CACHE_NAME = 'mappache-v37';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
